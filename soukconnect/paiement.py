@@ -142,7 +142,7 @@ class PaiementMobile(MoyenPaiement):
     def __init__(self, telephone: str) -> None:
         numero = telephone.replace(" ", "")
 
-        if not re.fullmatch(r"0[67][0-9]{8}", numero):
+        if not re.fullmatch(r"0[67]\d{8}", numero, flags=re.ASCII):
             raise ValueError("Numéro marocain attendu : 06… ou 07…")
 
         self._telephone = numero

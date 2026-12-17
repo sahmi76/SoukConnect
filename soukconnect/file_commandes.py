@@ -7,6 +7,8 @@ from collections.abc import Iterator
 
 from soukconnect.commande import Commande, StatutCommande
 
+_FILE_VIDE = "La file est vide"
+
 
 class FileVide(Exception):  # noqa: N818
     """La file est vide."""
@@ -41,7 +43,7 @@ class FileChainee[T]:
 
     def defiler(self) -> T:
         if self._tete is None:
-            raise FileVide("La file est vide")
+            raise FileVide(_FILE_VIDE)
 
         noeud = self._tete
         self._tete = noeud.suivant
@@ -54,7 +56,7 @@ class FileChainee[T]:
 
     def tete(self) -> T:
         if self._tete is None:
-            raise FileVide("La file est vide")
+            raise FileVide(_FILE_VIDE)
         return self._tete.valeur
 
     def est_vide(self) -> bool:
@@ -84,7 +86,7 @@ class FileCommandes:
 
     def prochaine(self) -> Commande:
         if not self._file:
-            raise FileVide("La file est vide")
+            raise FileVide(_FILE_VIDE)
         return self._file.popleft()
 
     def consulter(self) -> Commande | None:
