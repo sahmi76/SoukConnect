@@ -12,3 +12,7 @@ class StockInsuffisantError(SoukConnectError):
 
 class TransitionStatutError(SoukConnectError):
     """Transition de statut de commande interdite."""
+
+
+class PaiementRefuseError(SoukConnectError):
+    """Payment refused by the selected payment method."""

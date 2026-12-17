@@ -13,8 +13,9 @@ from soukconnect.exceptions import (
     StockInsuffisantError,
     TransitionStatutError,
 )
+from soukconnect.paiement import PaiementVirement
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
@@ -24,7 +25,7 @@ def client():
 
 @pytest.fixture
 def produit():
-    return Produit("P001", "Huile", Decimal("80"), 10)
+    return ProduitEnStock("P001", "Huile", Decimal("80"), 10)
 
 
 @pytest.fixture
@@ -50,7 +51,7 @@ def test_numero_commande_unique(client):
         client,
         [
             LigneCommande(
-                Produit("A", "Produit A", Decimal("10"), 5),
+                ProduitEnStock("A", "Produit A", Decimal("10"), 5),
                 Decimal("10"),
                 1,
             )
@@ -60,7 +61,7 @@ def test_numero_commande_unique(client):
         client,
         [
             LigneCommande(
-                Produit("B", "Produit B", Decimal("20"), 5),
+                ProduitEnStock("B", "Produit B", Decimal("20"), 5),
                 Decimal("20"),
                 1,
             )
@@ -87,23 +88,23 @@ def test_reservation_stock(commande):
 
 
 def test_reservation_atomique(client):
-    produit1 = Produit("P1", "Produit 1", Decimal("10"), 10)
-    produit2 = Produit("P2", "Produit 2", Decimal("20"), 1)
+    produit1 = ProduitEnStock("P1", "Produit 1", Decimal("10"), 10)
+    produit2 = ProduitEnStock("P2", "Produit 2", Decimal("20"), 1)
 
     panier = Panier(client)
     panier.ajouter(produit1, 5)
     panier.ajouter(produit2, 1)
 
-    # Le stock diminue après l'ajout au panier.
+    # Le stock diminue apres l'ajout au panier.
     produit2.reserver(1)
 
     with pytest.raises(StockInsuffisantError):
         Commande.depuis_panier(panier)
 
-    # La réservation du premier produit doit avoir été annulée.
+    # La reservation du premier produit doit avoir ete annulee.
     assert produit1.stock == 10
 
-    # Le stock du deuxième produit reste à 0.
+    # Le stock du deuxieme produit reste a 0.
     assert produit2.stock == 0
 
     # Le panier doit rester intact.
@@ -130,7 +131,7 @@ def test_frais_livraison(commande):
 
 
 def test_livraison_gratuite(client):
-    produit = Produit("P2", "Miel", Decimal("250"), 10)
+    produit = ProduitEnStock("P2", "Miel", Decimal("250"), 10)
     panier = Panier(client)
     panier.ajouter(produit, 3)
 
@@ -141,7 +142,7 @@ def test_livraison_gratuite(client):
 
 
 def test_payer_commande(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
 
     assert commande.statut == StatutCommande.PAYEE
     assert commande.historique == (
@@ -151,14 +152,14 @@ def test_payer_commande(commande):
 
 
 def test_expedier_commande(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
     commande.expedier()
 
     assert commande.statut == StatutCommande.EXPEDIEE
 
 
 def test_livrer_commande(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
     commande.expedier()
     commande.livrer()
 
@@ -176,11 +177,24 @@ def test_annuler_commande_libere_stock(commande):
     assert produit.stock == 10
 
 
+def test_annuler_commande_directe_ne_libere_pas_de_stock(client):
+    produit = ProduitEnStock("DIRECT", "Produit direct", Decimal("10"), 5)
+    commande = Commande(
+        client,
+        [LigneCommande(produit, Decimal("10"), 1)],
+    )
+
+    commande.annuler()
+
+    assert commande.statut == StatutCommande.ANNULEE
+    assert produit.stock == 5
+
+
 def test_refuser_paiement_deux_fois(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
 
     with pytest.raises(TransitionStatutError):
-        commande.payer()
+        commande.payer(PaiementVirement())
 
 
 def test_refuser_expedition_avant_paiement(commande):
@@ -194,7 +208,7 @@ def test_refuser_livraison_avant_expedition(commande):
 
 
 def test_refuser_annulation_apres_livraison(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
     commande.expedier()
     commande.livrer()
 
@@ -206,11 +220,11 @@ def test_refuser_paiement_apres_annulation(commande):
     commande.annuler()
 
     with pytest.raises(TransitionStatutError):
-        commande.payer()
+        commande.payer(PaiementVirement())
 
 
 def test_historique_apres_cycle_complet(commande):
-    commande.payer()
+    commande.payer(PaiementVirement())
     commande.expedier()
     commande.livrer()
 
