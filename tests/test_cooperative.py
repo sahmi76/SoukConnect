@@ -4,7 +4,7 @@ import pytest
 
 from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import DonneesInvalidesError
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 def creer_produit(
@@ -12,8 +12,8 @@ def creer_produit(
     nom: str = "Huile d'olive",
     prix: str = "80.00",
     stock: int = 10,
-) -> Produit:
-    return Produit(
+) -> ProduitEnStock:
+    return ProduitEnStock(
         sku=sku,
         nom=nom,
         prix=Decimal(prix),

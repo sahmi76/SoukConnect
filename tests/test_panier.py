@@ -8,7 +8,7 @@ from soukconnect.exceptions import (
     StockInsuffisantError,
 )
 from soukconnect.panier import LignePanier, Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
@@ -18,7 +18,7 @@ def client():
 
 @pytest.fixture
 def produit():
-    return Produit("P001", "Huile d'olive", Decimal("80.00"), 10)
+    return ProduitEnStock("P001", "Huile d'olive", Decimal("80.00"), 10)
 
 
 @pytest.fixture
