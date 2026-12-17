@@ -63,9 +63,9 @@ IA.md          journal d'utilisation de l'IA
 
 | Indicateur | Résultat |
 |---|---:|
-| Tests automatisés locaux | 172 réussis |
+| Tests automatisés locaux | 186 réussis |
 | Couverture globale initiale | 92,41 % |
-| Couverture globale actuelle | 93,72 % |
+| Couverture globale actuelle | 93,94 % |
 | Couverture du nouveau code | 100 % |
 | Duplication du nouveau code | 0 % |
 | Nouveaux problèmes SonarQube | 0 |
@@ -79,6 +79,6 @@ vérifiées par SHA-256.
 
 [Tableau de bord SonarQube](https://sonarcloud.io/dashboard?id=sahmi76_SoukConnect&pullRequest=5)
 
-Le Kata TDD sans IA reste à réaliser.
+Les codes promotionnels sont implementes avec assistance IA. Les 14 tests sont valides et le module est couvert a 100 %. Le Kata TDD sans IA reste non valide.
 
 ![Tableau de bord SonarQube TP6](docs/mesures/sonarqube_tp6.png)
