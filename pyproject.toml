@@ -15,3 +15,11 @@ line-length = 100
 target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
+
+[tool.coverage.run]
+source = ["soukconnect"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80

@@ -50,11 +50,35 @@ IA.md          journal d'utilisation de l'IA
 
 ## Avancement
 
-- [ ] TP1 · Environnement et Git
-- [ ] TP2 · Modèle objet
-- [ ] TP3 · Héritage et interfaces
+- [x] TP1 · Environnement et Git
+- [x] TP2 · Modèle objet
+- [x] TP3 · Héritage et interfaces
 - [x] TP4 · Structures linéaires
 - [x] TP5 · Arbres et complexité
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+
+## Qualité du code - TP6
+
+| Indicateur | Résultat |
+|---|---:|
+| Tests automatisés locaux | 186 réussis |
+| Couverture globale initiale | 92,41 % |
+| Couverture globale actuelle | 93,94 % |
+| Couverture du nouveau code | 100 % |
+| Duplication du nouveau code | 0 % |
+| Nouveaux problèmes SonarQube | 0 |
+| Security Hotspots | 0 |
+| Quality Gate | Passed |
+| GitHub Actions | Successful |
+
+La CI utilise SonarQube Cloud avec authentification OIDC,
+des actions GitHub verrouillées par SHA et des dépendances
+vérifiées par SHA-256.
+
+[Tableau de bord SonarQube](https://sonarcloud.io/dashboard?id=sahmi76_SoukConnect&pullRequest=5)
+
+Les codes promotionnels sont implementes avec assistance IA. Les 14 tests sont valides et le module est couvert a 100 %. Le Kata TDD sans IA reste non valide.
+
+![Tableau de bord SonarQube TP6](docs/mesures/sonarqube_tp6.png)

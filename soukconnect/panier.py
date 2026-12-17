@@ -4,13 +4,15 @@ from soukconnect.client import Client
 from soukconnect.exceptions import DonneesInvalidesError
 from soukconnect.produit import Produit
 
+_PRODUIT_INVALIDE = "Le produit est invalide."
+
 
 class LignePanier:
     """Représente une ligne dans un panier."""
 
     def __init__(self, produit: Produit, quantite: int) -> None:
         if not isinstance(produit, Produit):
-            raise DonneesInvalidesError("Le produit est invalide.")
+            raise DonneesInvalidesError(_PRODUIT_INVALIDE)
 
         self._verifier_quantite(quantite)
 
@@ -66,7 +68,7 @@ class Panier:
 
     def ajouter(self, produit: Produit, quantite: int) -> None:
         if not isinstance(produit, Produit):
-            raise DonneesInvalidesError("Le produit est invalide.")
+            raise DonneesInvalidesError(_PRODUIT_INVALIDE)
 
         LignePanier._verifier_quantite(quantite)
 
@@ -92,7 +94,7 @@ class Panier:
 
     def retirer(self, produit: Produit, quantite: int) -> None:
         if not isinstance(produit, Produit):
-            raise DonneesInvalidesError("Le produit est invalide.")
+            raise DonneesInvalidesError(_PRODUIT_INVALIDE)
 
         LignePanier._verifier_quantite(quantite)
 
