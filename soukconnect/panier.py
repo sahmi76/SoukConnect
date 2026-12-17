@@ -119,3 +119,23 @@ class Panier:
     def vider(self) -> None:
         """Supprime toutes les lignes du panier."""
         self._lignes.clear()
+
+    def quantite_de(self, produit: Produit) -> int:
+        """Retourne la quantite du produit dans le panier."""
+        ligne = self._lignes.get(produit.sku)
+        if ligne is None or ligne.produit is not produit:
+            return 0
+        return ligne.quantite
+
+    def changer_quantite(self, produit: Produit, quantite: int) -> None:
+        """Modifie la quantite d'un produit present dans le panier."""
+        LignePanier._verifier_quantite(quantite)
+        ancienne = self.quantite_de(produit)
+
+        if ancienne == 0:
+            raise DonneesInvalidesError("Ce produit n'existe pas dans le panier.")
+
+        if quantite > ancienne:
+            self.ajouter(produit, quantite - ancienne)
+        elif quantite < ancienne:
+            self.retirer(produit, ancienne - quantite)
