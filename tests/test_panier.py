@@ -2,28 +2,11 @@ from decimal import Decimal
 
 import pytest
 
-from soukconnect.client import Client
 from soukconnect.exceptions import (
     DonneesInvalidesError,
     StockInsuffisantError,
 )
 from soukconnect.panier import LignePanier, Panier
-from soukconnect.produit import ProduitEnStock
-
-
-@pytest.fixture
-def client():
-    return Client("Ahmed", "ahmed@gmail.com")
-
-
-@pytest.fixture
-def produit():
-    return ProduitEnStock("P001", "Huile d'olive", Decimal("80.00"), 10)
-
-
-@pytest.fixture
-def panier(client):
-    return Panier(client)
 
 
 def test_creer_ligne_panier_valide(produit):
