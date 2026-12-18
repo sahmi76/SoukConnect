@@ -55,3 +55,19 @@ Exercice individuel simulant deux contributions sur le README.
 - Resultat : conflit resolu, repertoire de travail propre.
 
 Exercice realise avec assistance ChatGPT.
+
+## Protection de main
+
+- Ruleset Protect main configure sur GitHub.
+- Application des regles indisponible pour le depot prive avec l'offre actuelle.
+- Approbations obligatoires : 0, adaptation au travail individuel.
+- Respect manuel du processus Pull Request et des controles CI.
+- Revue humaine et protection effective non validees.
+
+## Bilan technique final
+
+- Pull request documentaire : #8.
+- Tests : 220/220.
+- Couverture : 95.15 %.
+- Ruff : aucune erreur.
+- Formatage : 49 fichiers conformes.
