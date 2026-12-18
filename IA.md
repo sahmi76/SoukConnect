@@ -21,3 +21,5 @@ Une entrée par usage en zone orange et par usage notable en zone verte.
 | 2026-12-18 | TP7 | ChatGPT | Exercice de conflit Git | Deux branches locales et resolution README | Simulation individuelle des deux contributions | Conflit UU constate, commit de fusion fc1c1c6 |
 | 2026-12-18 | TP8 | ChatGPT | Architecture, services et API REST | Services, DTO, FastAPI, interface web et tests | Adaptation au domaine existant et stockage en memoire | 268 tests avant integration RAG |
 | 2026-12-18 | TP8 | ChatGPT | Integration et amelioration du RAG | TF-IDF, FAQ enrichie et tests HTTP | Correction des doublons et ajout du cas tapis standard ou sur mesure | 279 tests, couverture 96.55 %, Ruff OK, hit@1 86.67 %, hit@3 100 % |
+
+| 2026-12-18 | TP8 | ChatGPT | Corrections SonarQube | Validation des routes, identifiants et promesses JavaScript, trois tests evaluation | Couverture etendue au script evaluation sans exclusion ni baisse du seuil | 282 tests, 96.55 %, CI et Quality Gate PR 10 valides |
