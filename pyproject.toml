@@ -17,7 +17,7 @@ target-version = "py312"
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
 
 [tool.coverage.run]
-source = ["soukconnect"]
+source = ["soukconnect", "mesures.evaluer_assistant"]
 branch = true
 
 [tool.coverage.report]
