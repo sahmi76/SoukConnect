@@ -105,3 +105,7 @@ Les codes promotionnels sont implementes avec assistance IA. Les 14 tests sont v
 
 Travail individuel avec assistance IA.
 Les exigences de revue humaine restent non validees.
+
+## Fonctionnalites
+
+- US-32 : Alerte de stock bas.
