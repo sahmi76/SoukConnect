@@ -14,8 +14,34 @@ function element(balise, texte = "", classe = "") {
   return noeud;
 }
 
+function panierIdValide(id) {
+  return typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
+}
+
+function urlApi(chemin) {
+  const url = new URL(API + chemin, window.location.origin);
+  const routes = [
+    /^\/api\/v1\/produits$/,
+    /^\/api\/v1\/categories$/,
+    /^\/api\/v1\/paniers$/,
+    /^\/api\/v1\/paniers\/[a-f0-9]{32}$/,
+    /^\/api\/v1\/paniers\/[a-f0-9]{32}\/lignes$/,
+    /^\/api\/v1\/paniers\/[a-f0-9]{32}\/lignes\/[A-Za-z0-9_-]+$/,
+    /^\/api\/v1\/commandes$/,
+    /^\/api\/v1\/assistant\/questions$/,
+  ];
+
+  if (url.origin !== window.location.origin ||
+      !routes.some((route) => route.test(url.pathname)) ||
+      url.hash) {
+    throw new Error("Route API non autorisee.");
+  }
+
+  return url;
+}
+
 async function appeler(chemin, options = {}) {
-  const reponse = await fetch(API + chemin, {
+  const reponse = await fetch(urlApi(chemin), {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
@@ -36,9 +62,15 @@ function afficherMessage(id, texte, estErreur = false) {
 
 // --- Panier : identifiant gardé dans le navigateur ---------------------------------------
 function lirePanierId() {
-  try { return localStorage.getItem(CLE_PANIER); } catch { return null; }
+  try {
+    const id = localStorage.getItem(CLE_PANIER);
+    return panierIdValide(id) ? id : null;
+  } catch {
+    return null;
+  }
 }
 function ecrirePanierId(id) {
+  if (!panierIdValide(id)) return;
   try { localStorage.setItem(CLE_PANIER, id); } catch { /* navigation privée : on continue */ }
 }
 
@@ -63,7 +95,11 @@ function afficherPanier(panier) {
     bouton.type = "button";
     bouton.setAttribute("aria-label", `Retirer ${ligne.nom}`);
     bouton.addEventListener("click", async () => {
-      afficherPanier(await appeler(`/paniers/${panier.id}/lignes/${ligne.sku}`, { method: "DELETE" }));
+      try {
+        afficherPanier(await appeler(`/paniers/${panier.id}/lignes/${encodeURIComponent(ligne.sku)}`, { method: "DELETE" }));
+      } catch (erreur) {
+        afficherMessage("message-catalogue", erreur.message, true);
+      }
     });
     item.append(bouton);
     liste.append(item);
@@ -149,7 +185,7 @@ function brancherCommande() {
       const commande = await appeler("/commandes", { method: "POST", body: JSON.stringify(corps) });
       afficherMessage("message-commande", `Commande ${commande.numero} ${commande.statut} · total ${formaterDH(commande.total)} · livraison estimée sous ${commande.delai_livraison_jours} jours.`);
       afficherPanier(await obtenirPanier());
-      chargerProduits(); // les stocks ont changé
+      await chargerProduits(); // les stocks ont changé
     } catch (erreur) {
       afficherMessage("message-commande", erreur.message, true);
     }
@@ -174,10 +210,13 @@ function brancherAssistant() {
 
 document.getElementById("filtres").addEventListener("submit", (evenement) => {
   evenement.preventDefault();
-  chargerProduits(Object.fromEntries(new FormData(evenement.target)));
+  chargerProduits(Object.fromEntries(new FormData(evenement.target)))
+    .catch((erreur) => afficherMessage("message-catalogue", erreur.message, true));
 });
 brancherCommande();
 brancherAssistant();
-chargerCategories();
-chargerProduits();
+chargerCategories()
+  .catch((erreur) => afficherMessage("message-catalogue", erreur.message, true));
+chargerProduits()
+  .catch((erreur) => afficherMessage("message-catalogue", erreur.message, true));
 obtenirPanier().then(afficherPanier).catch(() => {});
