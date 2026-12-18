@@ -110,3 +110,98 @@ Les exigences de revue humaine restent non validees.
 
 - US-31 : Avis clients.
 - US-32 : Alerte de stock bas.
+
+
+## Livraison TP8 - API Web et assistant IA
+
+### Choix techniques (mini-ADR)
+
+- FastAPI : reutilisation du domaine Python et documentation OpenAPI.
+- Pydantic : validation des donnees et contrat API.
+- HTML, CSS et JavaScript : interface sans framework supplementaire.
+- TF-IDF : recherche documentaire locale sans service IA payant.
+- Depots en memoire : separation du stockage et du domaine.
+
+### Installation reproductible
+
+```powershell
+python -m pip install --require-hashes --only-binary=:all: -r requirements-lock.txt
+```
+
+### Lancement
+
+```powershell
+python -m uvicorn soukconnect.api:app --reload
+```
+
+- Boutique : http://127.0.0.1:8000/
+- Swagger : http://127.0.0.1:8000/docs
+
+### Contrat API REST
+
+Prefixe : /api/v1. Montants exprimes en centimes.
+
+| Methode | Ressource | Action | Succes |
+|---|---|---|---|
+| GET | /produits | Catalogue et filtres | 200 |
+| GET | /produits/{sku} | Detail produit | 200 |
+| GET | /categories | Arbre des categories | 200 |
+| POST | /paniers | Creation panier | 201 |
+| GET | /paniers/{id} | Consultation panier | 200 |
+| POST | /paniers/{id}/lignes | Ajouter un article | 200 |
+| DELETE | /paniers/{id}/lignes/{sku} | Retirer un article | 200 |
+| POST | /commandes | Commander et payer | 201 |
+| GET | /commandes/{numero} | Detail commande | 200 |
+| POST | /commandes/{numero}/expedition | Expedier | 200 |
+| DELETE | /commandes/{numero} | Annuler | 204 |
+| POST | /assistant/questions | Interroger la FAQ | 200 |
+
+Erreurs HTTP : 400, 402, 403, 404, 409 et 422.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    Web[Interface web] --> API[FastAPI et DTO]
+    API --> Services[Services applicatifs]
+    Services --> Domaine[Domaine metier]
+    Services --> Depots[Depots en memoire]
+    API --> RAG[Assistant RAG]
+    RAG --> FAQ[Documents FAQ]
+```
+
+Patterns : Strategy, Factory, Facade, Observer, Command,
+Composite, Repository et DTO.
+
+### Verification et evaluation
+
+```powershell
+python -m pytest --cov --cov-report=html
+python -m ruff check .
+python -m mesures.evaluer_assistant
+```
+
+| Indicateur | Resultat local |
+|---|---:|
+| Tests reussis | 279 |
+| Couverture globale | 96.55 % |
+| Couverture API | 97 % |
+| Couverture assistant | 99 % |
+| Hit@1 | 86.67 % |
+| Hit@3 | 100 % |
+| Questions evaluees | 15 |
+
+La FAQ distingue les tapis standards des tapis sur mesure.
+Les resultats des 14 questions initiales sont conserves.
+
+### Limites connues
+
+- Persistance en memoire uniquement.
+- Paiements simules.
+- Absence d'authentification reelle.
+- Acces concurrents au stock non proteges.
+- Assistant extractif limite aux documents disponibles.
+- Protection contre les injections non exhaustive.
+- Ollama optionnel et non necessaire au fonctionnement.
+- Travail individuel avec assistance IA.
+- Validation visuelle complete et Quality Gate TP8 a confirmer.
