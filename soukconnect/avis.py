@@ -14,7 +14,7 @@ class AvisRefuse(SoukConnectError):  # noqa: N818
     """Avis client refuse."""
 
 
-@dataclass
+@dataclass(frozen=True)
 class Avis:
     """Avis publie par un client sur un produit."""
 
@@ -22,7 +22,14 @@ class Avis:
     produit: Produit
     note: int
     commentaire: str
-    signalements: set[str] = field(default_factory=set)
+    _signalements: set[str] = field(default_factory=set, init=False, repr=False, compare=False)
+
+    @property
+    def signalements(self) -> frozenset[str]:
+        return frozenset(self._signalements)
+
+    def _signaler(self, email: str) -> None:
+        self._signalements.add(email)
 
     @property
     def visible(self) -> bool:
@@ -77,7 +84,7 @@ class ServiceAvis:
         if not any(element is avis for element in self._avis):
             raise AvisRefuse("Cet avis est inconnu.")
 
-        avis.signalements.add(client.email.lower())
+        avis._signaler(client.email.lower())
 
     def avis_visibles(self, produit: Produit) -> list[Avis]:
         """Retourne les avis visibles du produit."""

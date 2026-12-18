@@ -1,5 +1,6 @@
 """Tests d'acceptation et cas limites de l'US-31."""
 
+from dataclasses import FrozenInstanceError
 from decimal import Decimal
 
 import pytest
@@ -117,3 +118,29 @@ def test_signalement_avis_inconnu(service, youssef, huile, commande_livree):
 
     with pytest.raises(AvisRefuse):
         service.signaler(avis, youssef)
+
+
+def test_note_immutable(service, youssef, huile, commande_livree):
+    avis = service.publier(youssef, huile, 5, "Avis", [commande_livree])
+
+    with pytest.raises(FrozenInstanceError):
+        avis.note = 100
+
+
+def test_signalements_proteges(service, youssef, huile, commande_livree):
+    avis = service.publier(youssef, huile, 5, "Avis", [commande_livree])
+
+    assert isinstance(avis.signalements, frozenset)
+
+
+def test_moyenne_apres_masquage(service, youssef, client, huile, commande_livree):
+    autre_commande = livrer_commande(client, huile)
+    avis = service.publier(youssef, huile, 5, "Avis", [commande_livree])
+    service.publier(client, huile, 3, "Correct", [autre_commande])
+
+    assert service.note_moyenne(huile) == Decimal("4.0")
+
+    for i in range(3):
+        service.signaler(avis, Client(f"Client {i}", f"client{i}@example.ma"))
+
+    assert service.note_moyenne(huile) == Decimal("3.0")
