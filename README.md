@@ -108,4 +108,5 @@ Les exigences de revue humaine restent non validees.
 
 ## Fonctionnalites
 
+- US-31 : Avis clients.
 - US-32 : Alerte de stock bas.
