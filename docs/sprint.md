@@ -1,0 +1,44 @@
+# Sprint du TP7
+
+## Objectif du sprint
+
+Ameliorer SoukConnect avec les avis clients et les alertes de stock bas.
+Objectif propose, validation du Product Owner non confirmee.
+
+## Backlog du sprint
+
+| US | Titre | Points | Developpeur | Relecteur binome | Relecteur croise | Branche | PR | Etat |
+|---|---|---:|---|---|---|---|---|---|
+| US-31 | Avis clients | 3 | Yassine Sahmi | Non applicable | Non realise | feature/us31-avis-clients | #6 | Fusionnee |
+| US-32 | Alerte de stock bas | 2 | Yassine Sahmi | Non applicable | Non realise | feature/us32-alerte-stock | #7 | Fusionnee |
+
+## Definition of Done
+
+- [x] Tests des scenarios d'acceptation.
+- [x] Tests locaux et lint valides.
+- [x] CI et Quality Gate de la PR 7 valides.
+- [x] Deux fonctionnalites fusionnees.
+- [x] Journal IA actualise.
+- [ ] Approbation par deux relecteurs humains.
+- [ ] Protection de main confirmee.
+
+## Daily
+
+| Membre | Travail realise | Travail restant | Blocage |
+|---|---|---|---|
+| Yassine Sahmi | US-31 et US-32, tests et integration | Documentation et exercice Git | Travail individuel, revue croisee non realisee |
+
+## Retrospective proposee
+
+| Commencer | Arreter | Continuer |
+|---|---|---|
+| Documenter les decisions avant les fusions | Reporter la documentation en fin de sprint | Tester chaque fonctionnalite et verifier la CI |
+
+## Indicateurs
+
+- Points implementes : 5.
+- User stories fusionnees : 2.
+- Nombre de fusions fonctionnelles sur main : 2.
+- Tests : 220.
+- Couverture locale : 95,15 %.
+- Travail individuel avec assistance IA.

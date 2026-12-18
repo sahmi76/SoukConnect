@@ -82,3 +82,26 @@ vérifiées par SHA-256.
 Les codes promotionnels sont implementes avec assistance IA. Les 14 tests sont valides et le module est couvert a 100 %. Le Kata TDD sans IA reste non valide.
 
 ![Tableau de bord SonarQube TP6](docs/mesures/sonarqube_tp6.png)
+
+## Qualite du code - TP7
+
+| Indicateur | Resultat |
+|---|---:|
+| User stories fusionnees | 2 |
+| Points implementes | 5 |
+| Tests automatises locaux | 220 |
+| Couverture globale locale | 95,15 % |
+| Couverture des nouveaux modules | 100 % |
+| Duplication du nouveau code - PR 7 | 0 % |
+| Nouveaux problemes - PR 7 | 0 |
+| Security Hotspots - PR 7 | 0 |
+| Quality Gate - PR 7 | Passed |
+| GitHub Actions - PR 7 | Successful |
+
+- [US-31 - Avis clients](https://github.com/sahmi76/SoukConnect/pull/6)
+- [US-32 - Alerte de stock bas](https://github.com/sahmi76/SoukConnect/pull/7)
+- [Sprint TP7](docs/sprint.md)
+- [Revue de code](docs/revue-de-code.md)
+
+Travail individuel avec assistance IA.
+Les exigences de revue humaine restent non validees.
