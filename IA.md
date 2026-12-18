@@ -13,3 +13,9 @@ Une entrée par usage en zone orange et par usage notable en zone verte.
 | 2026-12-16 | TP3 | ChatGPT | Heritage, interfaces, paiements et remises | Classes abstraites, protocoles et tests | Adaptation des classes existantes et correction des imports et de l'encodage | 100 tests pytest lors de la validation TP3, Ruff |
 | 2026-12-17 | TP6 | ChatGPT | Coverage, fixtures, doublures, SonarQube et CI | Tests cibles, workflow OIDC, verrouillage des actions et dependances avec SHA-256 | Correction de la syntaxe YAML et ajout de require-hashes. Kata TDD sans IA reporte | 172 tests, couverture globale 93.72 %, nouveau code 100 %, Quality Gate Passed |
 | 2026-12-17 | TP6 | ChatGPT | Implementation assistee des codes promo | CodePromo, RemiseCodePromo et 14 tests | Adaptation a SoukConnectError. Kata autonome non realise | 186 tests, couverture 93.94 %, module promo 100 %, Ruff OK |
+
+| 2026-12-18 | TP7 | ChatGPT | US-31, tests et revue technique | ServiceAvis et 19 tests | Protection des notes et des signalements, test de moyenne apres masquage | 205 tests, couverture 94.35 %, module 100 %, Ruff OK |
+| 2026-12-18 | TP7 | ChatGPT | US-32 et pattern Observer | Evenements, AlerteStock et 15 tests | Adaptation au cycle de paiement et exclusion des produits sans stock physique | 220 tests, couverture 95.15 %, modules 100 %, CI et Quality Gate valides |
+| 2026-12-18 | TP7 | ChatGPT | Documentation du sprint et revue | Sprint, revue technique et README | Adaptation au travail individuel sans inventer de validation humaine | Creation des documents et verification Git |
+
+| 2026-12-18 | TP7 | ChatGPT | Exercice de conflit Git | Deux branches locales et resolution README | Simulation individuelle des deux contributions | Conflit UU constate, commit de fusion fc1c1c6 |
