@@ -16,4 +16,6 @@ Une entrée par usage en zone orange et par usage notable en zone verte.
 
 | 2026-12-18 | TP7 | ChatGPT | US-31, tests et revue technique | ServiceAvis et 19 tests | Protection des notes et des signalements, test de moyenne apres masquage | 205 tests, couverture 94.35 %, module 100 %, Ruff OK |
 | 2026-12-18 | TP7 | ChatGPT | US-32 et pattern Observer | Evenements, AlerteStock et 15 tests | Adaptation au cycle de paiement et exclusion des produits sans stock physique | 220 tests, couverture 95.15 %, modules 100 %, CI et Quality Gate valides |
-| 2026-12-18 | TP7 | ChatGPT | Documentation du sprint et revue | Sprint, revue technique et README | Adaptation au travail individuel sans inventer de validation humaine | Verification documentaire a effectuer |
+| 2026-12-18 | TP7 | ChatGPT | Documentation du sprint et revue | Sprint, revue technique et README | Adaptation au travail individuel sans inventer de validation humaine | Creation des documents et verification Git |
+
+| 2026-12-18 | TP7 | ChatGPT | Exercice de conflit Git | Deux branches locales et resolution README | Simulation individuelle des deux contributions | Conflit UU constate, commit de fusion fc1c1c6 |

@@ -42,3 +42,16 @@ Objectif propose, validation du Product Owner non confirmee.
 - Tests : 220.
 - Couverture locale : 95,15 %.
 - Travail individuel avec assistance IA.
+
+## Resolution de conflit Git
+
+Exercice individuel simulant deux contributions sur le README.
+
+- Branche A : exercice/tp7-conflit-a, commit ab1a4ab.
+- Branche B : exercice/tp7-conflit-b, commit fa0cee0.
+- Conflit constate : UU README.md.
+- Resolution : conservation des deux descriptions et suppression des marqueurs.
+- Commit de fusion : fc1c1c6.
+- Resultat : conflit resolu, repertoire de travail propre.
+
+Exercice realise avec assistance ChatGPT.
